@@ -21,6 +21,15 @@ export default defineConfig(({ command }) => {
       global: 'globalThis',
     },
     root: sourceRoot,
+    server: {
+      proxy: {
+        '/pixabay-api': {
+          target: 'https://pixabay.com',
+          changeOrigin: true,
+          rewrite: path => path.replace(/^\/pixabay-api/, ''),
+        },
+      },
+    },
     build: {
       sourcemap: true,
       rollupOptions: {

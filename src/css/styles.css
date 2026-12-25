@@ -64,13 +64,25 @@ body {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+  grid-template-columns: repeat(3, 360px);
   justify-content: center;
   gap: 24px;
   max-width: 1128px;
   margin: 0 auto;
   padding: 0 15px 32px;
   list-style: none;
+}
+
+@media (max-width: 1127px) {
+  .gallery {
+    grid-template-columns: repeat(2, 360px);
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery {
+    grid-template-columns: minmax(280px, 360px);
+  }
 }
 
 .gallery-item {
